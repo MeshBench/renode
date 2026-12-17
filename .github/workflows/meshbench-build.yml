@@ -103,7 +103,7 @@ jobs:
     # The org's own M4. Safe because this workflow triggers on push and
     # dispatch only - both need write access - and build.sh detects the host
     # and picks the osx-arm64 runtime itself.
-    runs-on: [self-hosted, macos-m4]
+    runs-on: [self-hosted, macOS, ARM64, m4]
     steps:
       - uses: actions/checkout@v4
         with: { submodules: recursive, fetch-depth: 0 }
