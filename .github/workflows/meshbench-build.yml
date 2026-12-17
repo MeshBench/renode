@@ -20,7 +20,9 @@ on:
 
 jobs:
   linux:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to a release whose archive has no
+    # dotnet-sdk-8.0, and the Dependencies step died on it.
+    runs-on: ubuntu-24.04
     # The release step needs to write one. Without this the whole build
     # succeeds and then dies at the last line with "Resource not accessible
     # by integration", which reads like a credentials problem and is a
