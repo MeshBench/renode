@@ -345,6 +345,8 @@ jobs:
           that reason, and each is the portable package, which carries its own
           .NET runtime.
           NOTES
-          gh release create "$TAG" dist/* \
+          # The commit that was built, or the tag lands on the default branch and
+          # names source that is not what the packages hold.
+          gh release create "$TAG" dist/* --target "$GITHUB_SHA" \
             --title "Renode for MeshBench ($TAG)" \
             --notes-file /tmp/notes.md
